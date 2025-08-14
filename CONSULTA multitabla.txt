@@ -1,0 +1,80 @@
+
+
+
+1) TABLA: APPOINTMENT
+
+FUNCIÓN ESCRITA:
+
+SELECT Appointment_Date, Appointment_Time FROM Appointment 
+WHERE PatientID = 55303912
+
+
++++++++++++++++++++++++++
+
+
+NOMBRE DE LA TABLA.NOMBRE DEL CAMPO
+
+
+trigger - SHOOTER
+
+
+consultar el nombre del doctor de la cita usando el número del teléfono del paciente
+
+2) TABLA: Patient, Doctor, Appointment
+
+SELECT Patient.Phone_Number, Doctor.Doctor_Name FROM Patient
+LEFT JOIN Appointment ON Patient.PatientID = Appointment.PatientID
+LEFT JOIN Doctor ON Doctor.DoctorID = Appointment.DoctorID
+WHERE Patient.Phone_Number = "999888777"
+
+
++++++++++++++++++++++++++++
+
+
+TABLA: APPOINTMENT
+
+3) INSERT INTO Patient 
+VALUES(55303912,"Mercelena Lemaitre","mercelena.lemaitre@gmail.com","MmLc1961","3008204000")
+
+
+++++++++++++++++++++++++++++
+
+
+TABLA: APPOINTMENT
+
+4) UPDATE Appointment
+SET Appointment_Date = "01/11/2023", Appointment_Time = 15:00:00
+WHERE PatientID = 55303912
+
+
+++++++++++++++++++++++++++++
+
+
+Consultar el estado de ánimo del paciente
+
+TABLA: MOOD
+
+SELECT Mood_Type FROM Mood
+WHERE PatientID = 55303912 AND Mood_Date = "20/09/2023"
+
+
+++++++++++++++++++++++++++++
+
+Consultar numero de recaídas
+
+TABLA: TRIGGER 
+
+5) SELECT PatientID, COUNT(PatientID) AS Number_Triggers FROM Trigger 
+GROUP BY PatientID
+
++++++++++++++++++++++++++++
+
+DELETE
+
+TABLA: APPOINTMENT
+
+DELETE Appointment 
+WHERE PatientID = 55303912 AND Appointment_Date = "15/11/2023"
+
+
++++++++++++++++++++++++++++
